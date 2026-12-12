@@ -235,12 +235,16 @@ with lewa:
     przyklad = "D1_DM1_DR1_LM1_LR1_A1_AM1_AR1"
     role = [
         "Typ donora", "Modyfikacja donora", "Podstawnik donora",
-        "Linker", "LModyfikacja linkera", "Podstawnik linkera",
+        "Modyfikacja linkera", "Podstawnik linkera",
         "Typ akceptora", "Modyfikacja akceptora", "Podstawnik akceptora",
     ]
     czesci = przyklad.split("_")
+    # zip skleja wiersze parami, więc różna liczba ról i części nazwy nie wywoła już błędu
     tabela_nazwy = pd.DataFrame(
-        {"Część nazwy": role, "Kod": czesci, "Przykładowe znaczenie": [znaczenie_kodu(c) for c in czesci]}
+        [
+            {"Część nazwy": r, "Kod": c, "Przykładowe znaczenie": znaczenie_kodu(c)}
+            for r, c in zip(role, czesci)
+        ]
     )
     st.code(przyklad, language=None)
     st.dataframe(tabela_nazwy, hide_index=True)
@@ -271,7 +275,7 @@ miejsce("Miejsce na komentarz do fragmentów (gwiazdka * oznacza miejsce połąc
 # JAK POWSTAŁA BAZA
 # =====================================================================
 sekcja(*SEKCJE[2])
-miejsce("Miejsce na opis: składanie fragmentów")
+miejsce("Miejsce na opis: składanie fragmentów po kotwicach, kontrola poprawności i odsiewanie podobnych związków.")
 
 kroki = st.columns(4)
 opisy_krokow = [
