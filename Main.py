@@ -208,7 +208,7 @@ for kotwica, nazwa in SEKCJE:
 # NAGŁÓWEK
 # =====================================================================
 st.title("Tutaj wstawić tytuł projektu")
-miejsce("Tutaj wstawić podtytuł: jedno lub dwa zdania o tym, czego dotyczy projekt.")
+miejsce("Jedno lub dwa zdania o tym, czego dotyczy projekt.")
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Związki w pełnej bibliotece", f"{PELNA_BIBLIOTEKA:,}".replace(",", " "))
@@ -220,7 +220,7 @@ k4.metric("Typy donora", df["Donor"].nunique())
 # O PROJEKCIE
 # =====================================================================
 sekcja(*SEKCJE[0])
-miejsce("Miejsce na opis projektu: czym jest TADF, ΔE_ST, SOC i rISC oraz jaki jest cel screeningu.")
+miejsce("Miejsce na opis projektu: czym jest DFT, RDKt oraz jaki jest cel screeningu.")
 
 # =====================================================================
 # OZNACZENIA (INPUT)
@@ -235,7 +235,7 @@ with lewa:
     przyklad = "D1_DM1_DR1_LM1_LR1_A1_AM1_AR1"
     role = [
         "Typ donora", "Modyfikacja donora", "Podstawnik donora",
-        "Modyfikacja linkera", "Podstawnik linkera",
+        "Typ linkera", "Modyfikacja linkera", "Podstawnik linkera",
         "Typ akceptora", "Modyfikacja akceptora", "Podstawnik akceptora",
     ]
     czesci = przyklad.split("_")
@@ -324,7 +324,7 @@ else:
         .properties(height=350)
     )
     st.altair_chart(styl(histogram), theme=None)
-    miejsce("Miejsce na zdanie komentarza do histogramu.")
+    miejsce("Miejsce na komentarz do histogramu")
 
     st.dataframe(df[DESKRYPTORY].describe().T.round(3))
 
@@ -350,7 +350,7 @@ else:
         .interactive()
     )
     st.altair_chart(styl(rozrzut), theme=None)
-    miejsce("Miejsce na zdanie komentarza do wykresu rozrzutu.")
+    miejsce("Miejsce na komentarz do wykresu rozrzutu")
 
     # --- korelacje ---
     st.subheader("Korelacje (Pearson)")
@@ -377,24 +377,24 @@ else:
             )
         )
         st.altair_chart(styl((mapa + tekst).properties(height=380)), theme=None)
-    miejsce("Miejsce na zdanie komentarza do korelacji.")
+    miejsce("Miejsce na komentarz do korelacji")
 
 # =====================================================================
 # FINGERPRINTY
 # =====================================================================
 sekcja(*SEKCJE[4])
-miejsce("Miejsce na krótki wstęp: czym są fingerprinty (Morgan, promień 2, 1024 bity) i podobieństwo Tanimoto.")
+miejsce("Miejsce na krótki wstęp: czym są fingerprinty (Morgan, promień 2, 1024 bity) i podobieństwo Tanimoto")
 
 fp1, fp2 = st.columns(2)
 with fp1:
-    miejsce_wykres("Miejsce na wykres: rozkład odległości Tanimoto między związkami.")
-    miejsce("Miejsce na zdanie komentarza.")
+    miejsce_wykres("Miejsce na wykres: rozkład odległości Tanimoto między związkami")
+    miejsce("Miejsce na  komentarza")
 with fp2:
-    miejsce_wykres("Miejsce na wykres: bit najsilniej skorelowany z liczbą halogenów (bit 698).")
-    miejsce("Miejsce na zdanie komentarza.")
+    miejsce_wykres("Miejsce na wykres: bit najsilniej skorelowany z liczbą halogenów (bit 698)")
+    miejsce("Miejsce na zdanie komentarza")
 
-miejsce_wykres("Miejsce na rysunek: najbardziej podobne i najbardziej różne pary związków.")
-miejsce("Miejsce na zdanie komentarza.")
+miejsce_wykres("Miejsce na rysunek: najbardziej podobne i najbardziej różne pary związków")
+miejsce("Miejsce na komentarz")
 
 # =====================================================================
 # PRZEGLĄDARKA ZWIĄZKÓW
